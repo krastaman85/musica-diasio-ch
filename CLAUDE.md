@@ -1,6 +1,6 @@
 # musica.diasio.ch: memoria di progetto
 
-Ultimo aggiornamento: 3 novembre 2026 (creazione del sito).
+Ultimo aggiornamento: 2 dicembre 2026 (Venerdì Nero nella sala d’ascolto, promo «fuori ora», «Chi è» con Replica e Libera Uscita); creazione del sito: 3 novembre 2026.
 
 ## Cos'è
 Pagina artista di **D.IAsio** (rap conscious dal Ticino; stesso autore dei romanzi firmati «D. Iasio» su libri.diasio.ch). Repo pubblico `krastaman85/musica-diasio-ch`, GitHub Pages con `CNAME` = `musica.diasio.ch`. Il DNS su Hostpoint deve avere il record CNAME `musica` → `krastaman85.github.io` (come `libri`).
@@ -14,10 +14,12 @@ Pagina artista di **D.IAsio** (rap conscious dal Ticino; stesso autore dei roman
 ## Struttura
 - `index.html` è generato: `python3 tools/build.py` (modello `tools/modello.html`, dati `tools/brani.py`, `tools/dati/*-righe.json` e `*-colpi.json`). Dopo modifiche a css/js aggiornare `VERSIONE` in `tools/build.py` e rilanciare (aggiorna anche privacy e 404).
 - `js/site.js`: YouTube IFrame API caricata solo al clic (host `youtube-nocookie.com`), testo sincronizzato parola per parola, mappa del brano (energia a 10 valori al secondo), effetti su canvas (schegge per Spirale, braci per Archivio), barra d'ascolto, link ai versi `?t=SECONDI#slug`, GoatCounter (`diasio`, percorsi con il dominio davanti; eventi `musica/play/<id>` e `musica/condividi/<id>`). `?debug=1` espone `window.__diasio`.
-- Brani: `archivio` (L'Archivio della Sete, YouTube `AfqDMkfEWsQ`, 3:56) e `spirale` (Spirale di vetro, `GMXOeERJDZ0`, 5:21). I video 16:9 partono con l'audio a 0 s (durate verificate con ffprobe), quindi nessuno scarto tra video e testo.
+- Brani: `archivio` (L'Archivio della Sete, YouTube `AfqDMkfEWsQ`, 3:56), `spirale` (Spirale di vetro, `GMXOeERJDZ0`, 5:21) e `venerdi` (Venerdì Nero, `93KyT6T50sA`, 4:27; dati da `video-tools\lavori\Quinta Muraria\VN_ufficiale\righe.json` e `colpi.json`, poster dalla grafica «sito - venerdi-nero hero»; effetto: pacchi che cadono). I video 16:9 partono con l'audio a 0 s (durate verificate con ffprobe), quindi nessuno scarto tra video e testo.
 - Prova reale del 3/11 in Chrome sul PC: play da un verso, testo in sincrono con il karaoke del video, barra d'ascolto ok. In cloud YouTube non parte (Chromium senza accesso): provare sul PC con `python -m http.server` nella copia `C:\Users\krast\OneDrive\Documenti\GitHub\musica-diasio-ch`.
 - Immagini: scene dei videoclip (Firefly) ridotte in `img/`; logo `img/diasio-logo.svg` dal pacchetto «D.IAsio-logo» (Drive, cartella di Spirale di vetro). Font locali, licenza SIL OFL.
 
-## Struttura della pagina (14/11/2026)
-Hero (senza sopratitolo) → promo **Venerdì Nero** (`#venerdi-nero`, conto alla rovescia alla Premiere del 27/11/2026 19:00 in `js/site.js`, loop muto `img/venerdi-nero-loop.mp4`; dopo l'ora il riquadro dice «Fuori ora») → album **Quinta Muraria** (`#quinta-muraria`, uscita 2027 senza data; brani con `"sezione": "qm"` in `tools/brani.py`) → **Singoli** fuori dagli album (`#singoli`, `"sezione": "singoli"`: L'Archivio della Sete) → romanzi → canali (YouTube, Instagram, TikTok @d.diasio).
-Non mostrare numeri di traccia né la scaletta dell'album finché non è definitiva (la title track è stata aggiunta il 14/11).
+## Struttura della pagina (2/12/2026)
+Hero → promo **Venerdì Nero** «fuori ora» (`#nuovo`, niente più conto alla rovescia; pulsanti «Ascolta con il testo» → `#venerdi-nero` e YouTube; loop muto `img/venerdi-nero-loop.mp4`) → album **Quinta Muraria** (`#quinta-muraria`, uscita 2027 senza data; brani con `"sezione": "qm"`: Spirale di vetro e Venerdì Nero, scheda `#venerdi-nero`) → **Singoli** (`#singoli`: L'Archivio della Sete) → «Chi è» → romanzi → canali (YouTube, Instagram, TikTok @d.diasio).
+- Le uscite di Venerdì Nero negli store sono previste nel 2027: non scrivere «su Spotify» finché non c'è il link.
+- «Chi è» (decisione di Davide del 2/12/2026): non citare CASEBACK né La Tirannia del Merito; lavori in corso citati: solo **Replica** (seguito di Quinta Muraria, lo schermo al posto del muro) e **Libera Uscita** (EP sul fine vita in Svizzera); gli altri progetti restano in sospeso e non vanno annunciati.
+- Non mostrare numeri di traccia, «atti» numerati né la scaletta dell'album finché non è definitiva; per i brani usciti si scrive «primo/secondo estratto».
