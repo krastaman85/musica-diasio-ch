@@ -282,7 +282,8 @@
     });
   };
 
-  /* Effetti: schegge di vetro che girano in spirale (Spirale di vetro), braci e cenere (L'Archivio della Sete) */
+  /* Effetti: schegge di vetro che girano in spirale (Spirale di vetro), braci e cenere (L'Archivio della Sete),
+     pacchi che si staccano e cadono nel buio (Venerdì Nero) */
   function Effetti(el, tipo) {
     this.c = $(".brano-fx", el); this.el = el; this.tipo = tipo;
     this.x = this.c.getContext("2d"); this.p = []; this.w = 0; this.h = 0;
@@ -302,6 +303,11 @@
       var cx = w * 0.5, cy = h * 0.45, ang = Math.random() * Math.PI * 2, rag = (scoppio ? 40 : Math.max(w, h) * (0.45 + Math.random() * 0.3));
       p = { k: "s", cx: cx, cy: cy, a: ang, r: rag, dr: scoppio ? (1.6 + Math.random() * 3 + E * 4) : -(0.25 + Math.random() * 0.6 + E * 1.2), da: (0.002 + Math.random() * 0.004) * (Math.random() < 0.5 ? 1 : 1),
         rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.06, s: 3 + Math.random() * 9, v: 0, vita: 1, mor: scoppio ? 0.012 : 0.004 };
+    } else if (this.tipo === "venerdi") {
+      var an = Math.random() * Math.PI * 2, vel = scoppio ? (1.2 + Math.random() * 2.6 + E * 3) : 0;
+      p = scoppio
+        ? { k: "p", x: w * 0.5, y: h * 0.42, vx: Math.cos(an) * vel * 1.3, vy: Math.sin(an) * vel - 0.6, g: 0.035, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.08, s: 4 + Math.random() * 8, vita: 1, mor: 0.008 }
+        : { k: "p", x: Math.random() * w, y: -12, vx: (Math.random() - 0.5) * 0.3, vy: 0.4 + Math.random() * 0.8 + E, g: 0.004, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.03, s: 3 + Math.random() * 6, vita: 1, mor: 0.003 };
     } else {
       var brace = scoppio || Math.random() < 0.55;
       p = brace
@@ -329,6 +335,15 @@
         x.strokeStyle = "rgba(170,230,255," + (0.5 * p.vita * (0.5 + E)).toFixed(3) + ")"; x.lineWidth = 0.9;
         x.fillStyle = "rgba(127,220,255," + (0.07 * p.vita).toFixed(3) + ")";
         x.beginPath(); x.moveTo(0, -p.s); x.lineTo(p.s * 0.55, p.s * 0.8); x.lineTo(-p.s * 0.7, p.s * 0.3); x.closePath(); x.fill(); x.stroke();
+        x.restore();
+      } else if (p.k === "p") {
+        p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        if (p.y > h + 30 || p.x < -30 || p.x > w + 30) { this.p.splice(i, 1); continue; }
+        x.save(); x.translate(p.x, p.y); x.rotate(p.rot);
+        x.fillStyle = "rgba(196,150,96," + (0.16 * p.vita * (0.6 + E)).toFixed(3) + ")";
+        x.strokeStyle = "rgba(255,214,150," + (0.45 * p.vita * (0.5 + E)).toFixed(3) + ")"; x.lineWidth = 0.8;
+        x.fillRect(-p.s, -p.s * 0.75, p.s * 2, p.s * 1.5); x.strokeRect(-p.s, -p.s * 0.75, p.s * 2, p.s * 1.5);
+        x.beginPath(); x.moveTo(0, -p.s * 0.75); x.lineTo(0, p.s * 0.75); x.stroke();
         x.restore();
       } else {
         p.f += 0.1; p.x += p.vx + Math.sin(p.f) * 0.3; p.y += p.vy;
@@ -425,27 +440,8 @@
   })();
 })();
 
-/* Venerdì Nero: conto alla rovescia fino alla Premiere (27/11/2026 19:00, ora svizzera) e loop verticale */
+/* Venerdì Nero: loop verticale del promo (parte solo quando è visibile) */
 (function () {
-  var c = document.querySelector(".conto");
-  if (c) {
-    var fine = Date.parse(c.getAttribute("data-uscita")), u = {};
-    ["g", "o", "m", "s"].forEach(function (k) { u[k] = c.querySelector('[data-u="' + k + '"]'); });
-    var cta = document.querySelector(".vn-cta");
-    var giro = function () {
-      var d = Math.floor((fine - Date.now()) / 1000);
-      if (isNaN(fine) || d <= 0) {
-        c.classList.add("uscito");
-        if (cta) cta.textContent = "Guarda il video su YouTube";
-        return false;
-      }
-      var p = function (n) { return (n < 10 ? "0" : "") + n; };
-      u.g.textContent = p(Math.floor(d / 86400)); u.o.textContent = p(Math.floor(d % 86400 / 3600));
-      u.m.textContent = p(Math.floor(d % 3600 / 60)); u.s.textContent = p(d % 60);
-      return true;
-    };
-    if (giro()) { var t = setInterval(function () { if (!giro()) clearInterval(t); }, 1000); }
-  }
   var v = document.querySelector(".vetrina-video");
   if (v && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) && "IntersectionObserver" in window) {
     new IntersectionObserver(function (es) {

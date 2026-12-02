@@ -97,6 +97,7 @@ h2{font:500 clamp(1.7rem,3.6vw,2.7rem)/1.08 var(--display);letter-spacing:-.01em
 .brano{position:relative;padding:90px 0 110px;isolation:isolate;--e:0;--h:0}
 .t-archivio{--acc:#ffb066;--acc-2:#ff6a2b;--glow:rgba(255,140,60,.38);--dim:rgba(255,226,196,.32);--lit:#fff4e6}
 .t-spirale{--acc:#7fdcff;--acc-2:#1e9bff;--glow:rgba(127,220,255,.38);--dim:rgba(207,236,255,.32);--lit:#f3fcff}
+.t-venerdi{--acc:#e8bf7a;--acc-2:#e0322b;--glow:rgba(224,80,50,.4);--dim:rgba(240,222,196,.3);--lit:#fff3e2}
 .brano-fondo{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center 30%;opacity:calc(.13 + var(--e) * .12);filter:saturate(.9) blur(2px);-webkit-mask:linear-gradient(180deg,transparent,#000 18%,#000 70%,transparent);mask:linear-gradient(180deg,transparent,#000 18%,#000 70%,transparent);transition:opacity .25s}
 .brano::before{content:"";position:absolute;inset:8% 0 auto;height:70%;z-index:-1;background:radial-gradient(ellipse at 30% 40%,var(--glow),transparent 62%);opacity:calc(.25 + var(--e) * .55 + var(--h) * .35);pointer-events:none}
 .brano-fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -127,6 +128,7 @@ h2{font:500 clamp(1.7rem,3.6vw,2.7rem)/1.08 var(--display);letter-spacing:-.01em
 .mappa svg{width:100%;height:100%}
 .onda{fill:rgba(207,236,255,.13)}
 .t-archivio .onda{fill:rgba(255,226,196,.13)}
+.t-venerdi .onda{fill:rgba(240,214,170,.13)}
 .onda.fatta{fill:var(--acc);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);filter:drop-shadow(0 0 6px var(--glow))}
 .punti{position:absolute;inset:auto 0 -6px;height:4px}
 .punti i{position:absolute;top:0;width:2px;height:4px;background:var(--acc);opacity:.45;border-radius:1px}
@@ -173,6 +175,7 @@ h2{font:500 clamp(1.7rem,3.6vw,2.7rem)/1.08 var(--display);letter-spacing:-.01em
 .riga.on .r-btn{color:var(--snow)}
 .riga.on{background:rgba(127,220,255,.06)}
 .t-archivio .riga.on{background:rgba(255,176,102,.07)}
+.t-venerdi .riga.on{background:rgba(232,191,122,.07)}
 .riga.on .w.sung,.riga.on .w.now{text-shadow:0 0 18px var(--glow)}
 .riga.on .r-t{color:var(--acc)}
 .riga.scelta{background:rgba(127,220,255,.1);box-shadow:inset 3px 0 0 var(--acc)}
@@ -198,6 +201,18 @@ h2{font:500 clamp(1.7rem,3.6vw,2.7rem)/1.08 var(--display);letter-spacing:-.01em
 .v-ragazzo{--c:#9ff0b8;--wc:#b8ffcb}
 .v-outro .r-btn{font-family:var(--serif);font-weight:600;font-size:1.22rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.35}
 .v-outro{--c:#e8d9c4;--wc:#fff3df}
+.t-venerdi .v-coro{--c:#f3d29a;--wc:#fff0d4}
+.v-pre .r-btn{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.3rem;line-height:1.25}
+.v-pre{--c:#ead9c7;--wc:#fff6ea}
+.v-latino .r-btn{font-family:"Fraktur",var(--serif);font-size:1.36rem;line-height:1.25}
+.v-latino{--c:#c9a35e;--wc:#f0cf8a}
+.v-conta .r-btn,.v-timbro .r-btn{font-family:"Anton",var(--body);font-size:1.24rem;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.v-conta{--c:#ffffff;--wc:#ffffff}
+.v-timbro{--c:#e0322b;--wc:#ff5a4e}
+.v-urlo .r-btn{font-family:"Anton",var(--body);font-size:1.32rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.18}
+.v-urlo{--c:#ff4a3d;--wc:#ff6a5a}
+.v-basta .r-btn{font-family:var(--serif);font-weight:600;font-size:1.4rem;letter-spacing:.06em}
+.v-basta{--c:#fff1dd;--wc:#ffffff}
 .legenda .v-rap i{background:#f2f6f8}
 
 /* Romanzi */
@@ -313,7 +328,7 @@ h2{font:500 clamp(1.7rem,3.6vw,2.7rem)/1.08 var(--display);letter-spacing:-.01em
 .top-nav .nav-vn{color:var(--oro-2)}
 @media (max-width:640px){.top-nav .nav-opz{display:none}}
 
-/* Promo: eclissi, conto alla rovescia, loop verticale */
+/* Promo: eclissi e loop verticale */
 .promo{position:relative;isolation:isolate;overflow:hidden;padding:130px 0 120px;background:#050203}
 .promo-fondo{position:absolute;inset:0;z-index:-3;background:url(/img/fondo-venerdi-nero.webp) center 35%/cover;opacity:.32;filter:saturate(.8);-webkit-mask:linear-gradient(180deg,transparent,#000 22%,#000 72%,transparent);mask:linear-gradient(180deg,transparent,#000 22%,#000 72%,transparent)}
 .promo::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 72% 45%,rgba(224,50,43,.28),transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(217,178,106,.12),transparent 50%)}
@@ -323,14 +338,7 @@ h2{font:500 clamp(1.7rem,3.6vw,2.7rem)/1.08 var(--display);letter-spacing:-.01em
 .promo-titolo{font:600 clamp(3.2rem,9vw,7.4rem)/.9 var(--serif);font-style:italic;color:#fff1dd;letter-spacing:-.015em;text-shadow:0 0 60px rgba(224,50,43,.55)}
 .promo-sotto{font:300 clamp(.8rem,1.6vw,1rem)/1 var(--display);letter-spacing:.5em;text-transform:uppercase;color:var(--oro-2);margin:18px 0 0}
 .promo-lead{font-size:1.14rem;color:#ead9c7;max-width:56ch;margin:26px 0 0}
-.conto{margin-top:30px;padding:22px 24px;border:1px solid rgba(217,178,106,.32);border-radius:18px;background:linear-gradient(135deg,rgba(40,8,8,.65),rgba(10,4,4,.6));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:560px}
-.conto-quando{margin:0 0 14px;font:500 .72rem/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
-.conto-cifre{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none;margin:0;padding:0}
-.conto-cifre li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:12px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.06)}
-.conto-cifre b{font:700 clamp(1.6rem,4vw,2.6rem)/1 var(--display);color:#fff4e4;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(255,120,60,.45)}
-.conto-cifre span{font:400 .62rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#c9b39a}
-.conto-fuori{display:none;margin:0;font:600 italic 1.6rem/1.2 var(--serif);color:#fff1dd}
-.conto.uscito .conto-cifre{display:none}.conto.uscito .conto-fuori{display:block}
+.promo-fuori{margin:26px 0 0;max-width:56ch;font:600 italic 1.35rem/1.35 var(--serif);color:#fff1dd}
 .promo-vetrina{position:relative;margin:0 auto;width:min(340px,80%);aspect-ratio:9/16}
 .vetrina-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:26px;box-shadow:0 40px 90px -30px #000,0 0 0 1px rgba(217,178,106,.4),0 0 80px -10px rgba(224,50,43,.45)}
 .vetrina-anello{position:absolute;inset:-18px;border-radius:38px;border:1px solid rgba(217,178,106,.22)}
@@ -375,8 +383,6 @@ h2{font:500 clamp(1.7rem,3.6vw,2.7rem)/1.08 var(--display);letter-spacing:-.01em
 }
 @media (max-width:640px){
   .promo{padding:96px 0 110px}
-  .conto{padding:16px}
-  .conto-cifre{gap:6px}
   .promo-eclissi{width:90vmin;right:-40vmin;top:-20vmin}
 }
 /* Chi è D.IAsio (15/11/2026) */
