@@ -23,3 +23,6 @@ Hero → promo **Venerdì Nero** «fuori ora» (`#nuovo`, niente più conto alla
 - Le uscite di Venerdì Nero negli store sono previste nel 2027: non scrivere «su Spotify» finché non c'è il link.
 - «Chi è» (decisione di Davide del 2/12/2026): non citare CASEBACK né La Tirannia del Merito; lavori in corso citati: solo **Replica** (seguito di Quinta Muraria, lo schermo al posto del muro) e **Libera Uscita** (EP sul fine vita in Svizzera); gli altri progetti restano in sospeso e non vanno annunciati.
 - Non mostrare numeri di traccia, «atti» numerati né la scaletta dell'album finché non è definitiva; per i brani usciti si scrive «primo/secondo estratto».
+
+## Negozio (07.12.2026)
+- Negozio Fourthwall: https://d-iasio-shop.fourthwall.com/ (stile coordinato: oro e nero del teatro, Cinzel, Cormorant, IBM Plex; CSS nel codice di intestazione di Fourthwall). Sul sito: voce «Negozio» nel menu e nel piè di pagina, blocco «Il botteghino» nella sezione dell'album con il download di Spirale di vetro. Album in download dal 26.03.2027: aggiungere allora il pulsante dell'album (https://d-iasio-shop.fourthwall.com/products/quinta-muraria-album-in-download-flac-mp3).
