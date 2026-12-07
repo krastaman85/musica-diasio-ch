@@ -16,7 +16,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from brani import BRANI  # noqa: E402
 
-VERSIONE = "20261202a"
+VERSIONE = "20261207a"
 SITO = "https://musica.diasio.ch/"
 
 
