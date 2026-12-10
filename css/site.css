@@ -326,7 +326,11 @@ h2{font:500 clamp(1.7rem,3.6vw,2.7rem)/1.08 var(--display);letter-spacing:-.01em
 .btn-eclissi{width:16px;height:16px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #ffd9a0,0 0 12px 3px rgba(255,120,60,.85)}
 @media (hover:hover){.btn-vn:hover{border-color:var(--oro-2);box-shadow:0 0 0 1px rgba(224,50,43,.4) inset,0 16px 50px -8px rgba(224,50,43,.75)}}
 .top-nav .nav-vn{color:var(--oro-2)}
-@media (max-width:640px){.top-nav .nav-opz{display:none}}
+.top-nav .nav-negozio{color:#140d05;background:linear-gradient(180deg,var(--oro-2),#d4b36a 60%,#a8853f);margin-left:6px}
+@media (hover:hover){.top-nav .nav-negozio:hover{color:#140d05;background:linear-gradient(180deg,#fff0cc,var(--oro-2))}}
+@media (max-width:640px){.top-nav .nav-opz{display:none}.top-nav .nav-negozio{margin-left:2px}}
+@media (max-width:430px){.top-nav .nav-opz2{display:none}}
+.btn-negozio{background:rgba(20,13,5,.5);color:var(--oro-2);border-color:rgba(217,178,106,.45)}
 
 /* Promo: eclissi e loop verticale */
 .promo{position:relative;isolation:isolate;overflow:hidden;padding:130px 0 120px;background:#050203}
@@ -363,6 +367,12 @@ h2{font:500 clamp(1.7rem,3.6vw,2.7rem)/1.08 var(--display);letter-spacing:-.01em
 .atti{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:10px}
 .atti a,.atti li.atto-poi{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-radius:14px;border:1px solid rgba(217,178,106,.3);background:rgba(20,14,6,.5);text-decoration:none;color:#fbf0dc;font:600 italic 1.2rem/1.1 var(--serif);transition:border-color .2s,transform .2s}
 .atti li.atto-poi{color:#bfae92;border-style:dashed}
+.acquista{margin-top:34px;padding-top:26px;border-top:1px solid rgba(217,178,106,.22)}
+.acquista .btn-row{margin-top:18px}
+.acquista-t{margin:0;max-width:52ch;color:#e9dcc4;font:400 1.08rem/1.55 var(--serif)}
+.acquista-nota{margin:14px 0 0;color:#bfae92;font:italic 400 .98rem/1.4 var(--serif)}
+.btn-acquista{background:linear-gradient(180deg,#2a1e0c,#120c05);color:var(--oro-2);border-color:rgba(217,178,106,.6)}
+@media (hover:hover){.btn-acquista:hover{border-color:var(--oro-2)}}
 .atto-s{font:500 .6rem/1 var(--mono);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
 @media (hover:hover){.atti a:hover{border-color:var(--oro-2);transform:translateY(-3px)}}
 .lead.piccolo{font-size:1rem;color:var(--mute)}
