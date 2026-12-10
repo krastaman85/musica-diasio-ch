@@ -116,6 +116,8 @@ def blocco_brano(b, righe, e10):
     legenda = "".join(f'<li class="v-{k}"><i></i>{e(n)}</li>' for k, n in b["voci"])
     path = onda(e10, d)
     yt = f"https://www.youtube.com/watch?v={b['yt']}"
+    presave = (f'<a class="btn piccolo primario" href="{b["presave"]}" rel="noopener">{e(b["presave_testo"])}</a>\n'
+               if b.get("presave") else "")
     return f'''
 <article class="brano t-{b["id"]}" id="{b["slug"]}" data-brano="{b["id"]}" aria-labelledby="t-{b["id"]}">
 <div class="brano-fondo" aria-hidden="true" style="background-image:url('{b["fondo"]}')"></div>
@@ -145,7 +147,7 @@ def blocco_brano(b, righe, e10):
 <ul class="legenda" aria-label="Voci del brano">{legenda}</ul>
 <div class="azioni">
 <a class="btn piccolo" href="{yt}" rel="noopener">Apri su YouTube</a>
-<button class="btn piccolo segui-testo" type="button" aria-pressed="true">Il testo segue la voce</button>
+{presave}<button class="btn piccolo segui-testo" type="button" aria-pressed="true">Il testo segue la voce</button>
 </div>
 </div>
 <div class="testo rv" lang="it">
