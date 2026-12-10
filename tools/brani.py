@@ -46,6 +46,8 @@ BRANI = [
         "lato": "Quinta Muraria · primo estratto",
         "sezione": "qm",
         "etichetta": "Dall’album Quinta Muraria",
+        "presave": "https://share.amuse.io/track/d-iasio-spirale-di-vetro",  # negli store dal 29.01.2027 (Amuse, 10.12.2026)
+        "presave_testo": "Pre-save · negli store dal 29 gennaio",
         "genere": "Progressive metal · jazz rap",
         "durata": 321.37,
         "anno": "2026",

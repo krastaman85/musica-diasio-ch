@@ -20,6 +20,7 @@ Pagina artista di **D.IAsio** (rap conscious dal Ticino; stesso autore dei roman
 
 ## Struttura della pagina (2/12/2026)
 Hero → promo **Venerdì Nero** «fuori ora» (`#nuovo`, niente più conto alla rovescia; pulsanti «Ascolta con il testo» → `#venerdi-nero` e YouTube; loop muto `img/venerdi-nero-loop.mp4`) → album **Quinta Muraria** (`#quinta-muraria`, uscita 2027 senza data; brani con `"sezione": "qm"`: Spirale di vetro e Venerdì Nero, scheda `#venerdi-nero`) → **Singoli** (`#singoli`: L'Archivio della Sete) → «Chi è» → romanzi → canali (YouTube, Instagram, TikTok @d.diasio).
+- Spirale di vetro negli store dal 29.01.2027 (Amuse, ISRC SE62M2613356): pulsante «Pre-save» nella scheda del brano (campo `presave` in `tools/brani.py`, link https://share.amuse.io/track/d-iasio-spirale-di-vetro, 10.12.2026); album Quinta Muraria il 26.03.2027 (kicker della sezione). Dopo il 29.01 sostituire il pre-save con i link agli store.
 - Le uscite di Venerdì Nero negli store sono previste nel 2027: non scrivere «su Spotify» finché non c'è il link.
 - «Chi è» (decisione di Davide del 2/12/2026): non citare CASEBACK né La Tirannia del Merito; lavori in corso citati: solo **Replica** (seguito di Quinta Muraria, lo schermo al posto del muro) e **Libera Uscita** (EP sul fine vita in Svizzera); gli altri progetti restano in sospeso e non vanno annunciati.
 - Non mostrare numeri di traccia, «atti» numerati né la scaletta dell'album finché non è definitiva; per i brani usciti si scrive «primo/secondo estratto».
