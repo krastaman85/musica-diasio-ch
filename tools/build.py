@@ -178,6 +178,7 @@ def main():
             "@type": "MusicRecording", "name": b["titolo"].replace("’", "'"), "duration": iso_durata(b["durata"]),
             "inLanguage": "it", "genre": b["genere"], "url": SITO + "#" + b["slug"],
             "byArtist": {"@id": SITO + "#artista"}, "sameAs": f"https://www.youtube.com/watch?v={b['yt']}",
+            **({"isrcCode": b["isrc"]} if b.get("isrc") else {}),
         })
     ld_tutto = {
         "@context": "https://schema.org",
@@ -186,10 +187,13 @@ def main():
             "genre": ["Hip hop", "Conscious rap", "Progressive metal", "Jazz rap"],
             "foundingLocation": {"@type": "Place", "name": "Ticino, Svizzera"},
             "image": SITO + "img/og.jpg",
-            "sameAs": ["https://www.youtube.com/@D.IAsio_music", "https://www.instagram.com/_d.iasio_/", "https://libri.diasio.ch/"],
+            "description": "Progetto musicale di D. Iasio: rap conscious in italiano dal Ticino, tra metal sinfonico, jazz e teatro.",
+            "sameAs": ["https://www.youtube.com/@D.IAsio_music", "https://www.instagram.com/_d.iasio_/",
+                       "https://www.tiktok.com/@d.diasio", "https://www.facebook.com/1377129402146055", "https://libri.diasio.ch/"],
         }, {
             "@type": "MusicAlbum", "name": "Quinta Muraria", "byArtist": {"@id": SITO + "#artista"},
             "url": SITO + "#quinta-muraria", "image": SITO + "img/cover-quinta-muraria.webp", "inLanguage": "it",
+            "datePublished": "2027-03-26",
             "track": [{"@type": "MusicRecording", "name": "Spirale di vetro", "url": SITO + "#spirale-di-vetro"},
                       {"@type": "MusicRecording", "name": "Venerdì Nero", "url": SITO + "#venerdi-nero"}],
         }] + ld,
