@@ -189,7 +189,7 @@ def main():
             "image": SITO + "img/og.jpg",
             "description": "Progetto musicale di D. Iasio: rap conscious in italiano dal Ticino, tra metal sinfonico, jazz e teatro.",
             "sameAs": ["https://www.youtube.com/@D.IAsio_music", "https://www.instagram.com/_d.iasio_/",
-                       "https://www.tiktok.com/@d.diasio", "https://www.facebook.com/1377129402146055", "https://libri.diasio.ch/"],
+                       "https://www.tiktok.com/@d.diasio", "https://www.facebook.com/profile.php?id=61595005977482", "https://libri.diasio.ch/"],
         }, {
             "@type": "MusicAlbum", "name": "Quinta Muraria", "byArtist": {"@id": SITO + "#artista"},
             "url": SITO + "#quinta-muraria", "image": SITO + "img/cover-quinta-muraria.webp", "inLanguage": "it",
